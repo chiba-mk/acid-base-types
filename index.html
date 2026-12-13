@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高校化学基礎：酸と塩基の価数・強弱・電離マスター</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --primary-border: #c7d2fe;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #34d399;
+      --emerald-text: #065f46;
+      --emerald-badge: #d1fae5;
+      --rose-bg: #fff1f2;
+      --rose-border: #fb7185;
+      --rose-text: #9f1239;
+      --rose-badge: #ffe4e6;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .chem-formula sub,
+    .chem-formula sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .chem-formula sup {
+      top: -0.45em;
+    }
+    .chem-formula sub {
+      bottom: -0.24em;
+    }
+
+    /* ヘッダー */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.75rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-icon sup {
+      font-size: 0.68em;
+      margin-left: 1px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+    }
+
+    .sound-btn {
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .sound-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+
+    /* 章切り替えナビゲーション */
+    .chapter-nav {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--bg-subtle);
+      padding: 0.45rem 1rem;
+    }
+
+    .chapter-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .chapter-tab {
+      padding: 0.55rem 0.65rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .chapter-tab:hover:not(.active) {
+      background-color: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .chapter-tab.active {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chapter-badge {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 9999px;
+      background-color: #e2e8f0;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .chapter-tab.active .chapter-badge {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* 進捗バーエリア */
+    .progress-area {
+      background-color: var(--bg-page);
+      border-top: 1px solid var(--bg-subtle);
+      padding: 0.5rem 1rem;
+    }
+
+    .progress-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-stats-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .progress-stats strong.highlight {
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .progress-stats strong.dark {
+      color: var(--text-main);
+    }
+
+    .divider {
+      color: #cbd5e1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.6rem;
+      background-color: var(--border-color);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 9999px;
+      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* メインコンテナ */
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 問題カード */
+    .question-card {
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .prompt-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .prompt-pill.synthesis {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .substance-title {
+      font-size: clamp(1.7rem, 4.8vw, 2.3rem);
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+      margin: 0.2rem 0;
+    }
+
+    .question-subhint {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-top: 0.3rem;
+    }
+
+    .retry-badge {
+      display: inline-block;
+      margin-top: 0.55rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 0.45rem;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* 選択・記述セクション */
+    .select-section {
+      padding: 1.1rem 1.2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-badge {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 0.45rem;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-tag.done {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .status-tag.warn {
+      font-weight: 700;
+      color: #d97706;
+    }
+
+    /* グリッドレイアウト */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .question-card {
+        padding: 1.75rem 1.5rem;
+      }
+      .select-section {
+        padding: 1.25rem 1.35rem;
+      }
+    }
+
+    /* 第1章の選択肢ボタン */
+    .option-btn {
+      padding: 0.85rem 0.5rem;
+      border-radius: 0.75rem;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: #334155;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .option-btn.formula-btn {
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background-color: #fafaff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: #1e1b4b;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.12);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    /* 記述問題テキストエリア */
+    .essay-textarea {
+      width: 100%;
+      min-height: 5.8rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.65;
+      resize: vertical;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
+    }
+
+    .essay-textarea:disabled {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .essay-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    /* 第2章：自動判定された分類バナー */
+    .auto-category-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .auto-category-banner.acid {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .auto-category-banner.base {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .mode-dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .mode-dot.acid { background-color: #ef4444; }
+    .mode-dot.base { background-color: #3b82f6; }
+
+    /* 第2章：イラスト6択グリッド */
+    .diagram-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      background-color: var(--bg-subtle);
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+    }
+
+    .legend-chip {
+      display: inline-block;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .diagram-grid-6 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 680px) {
+      .diagram-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .diagram-option-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.85rem;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-card);
+      padding: 0.55rem 0.6rem 0.5rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .diagram-option-card:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background-color: #fafaff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diagram-option-card.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18);
+    }
+
+    .diagram-option-card:disabled {
+      cursor: default;
+    }
+
+    .diagram-option-card.correct-highlight {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+    }
+
+    .diagram-option-card.wrong-highlight {
+      border-color: #f43f5e;
+      background-color: #fff1f2;
+    }
+
+    .diagram-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .diagram-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      background-color: var(--bg-subtle);
+      padding: 0.12rem 0.5rem;
+      border-radius: 0.4rem;
+    }
+
+    .diagram-option-card.selected .diagram-num-badge {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .diagram-check-mark {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.6rem;
+      padding: 0.25rem;
+      overflow: hidden;
+    }
+
+    .diagram-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 解答ボタン */
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.95rem;
+      border: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .submit-btn:disabled {
+      background-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .submit-btn:not(:disabled) {
+      background-color: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+
+    .submit-btn:not(:disabled):hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* フィードバックカード */
+    .feedback-card {
+      border-radius: 1rem;
+      border: 2px solid var(--emerald-border);
+      background-color: var(--emerald-bg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feedback-card.wrong {
+      border-color: var(--rose-border);
+      background-color: var(--rose-bg);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .feedback-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background-color: #10b981;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .feedback-card.wrong .feedback-icon {
+      background-color: #f43f5e;
+    }
+
+    .feedback-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+    }
+
+    .feedback-card.wrong .feedback-title {
+      color: var(--rose-text);
+    }
+
+    .feedback-subtitle {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #047857;
+      margin-top: 0.15rem;
+    }
+
+    .feedback-card.wrong .feedback-subtitle {
+      color: #be123c;
+    }
+
+    /* 比較テーブル */
+    .comparison-box {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr 1.15fr;
+      gap: 0.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .comp-head {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .comp-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .comp-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .comp-cell {
+      font-weight: 700;
+      padding: 0.3rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .comp-cell.ok {
+      background-color: var(--emerald-badge);
+      color: var(--emerald-text);
+    }
+
+    .comp-cell.ng {
+      background-color: var(--rose-badge);
+      color: var(--rose-text);
+      text-decoration: line-through;
+    }
+
+    .comp-cell.ans {
+      color: var(--text-main);
+    }
+
+    /* 第2章：正解イラスト比較表示 */
+    .ch2-answer-visual {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+    }
+
+    .ch2-answer-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 解説・自動判定・模範解答ボックス */
+    .explanation-box {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.95rem 1rem;
+    }
+
+    .exp-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .ionization-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .exp-text {
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    /* 記述自動判定＆模範解答カード群 */
+    .essay-eval-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-border);
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .eval-banner {
+      background: linear-gradient(135deg, #eef2ff 0%, #fef3c7 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      text-align: center;
+    }
+
+    .eval-badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 9999px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .eval-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .eval-sub {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-top: 0.2rem;
+    }
+
+    .grading-block {
+      border-radius: 0.9rem;
+      border: 1.5px solid var(--border-color);
+      background-color: #ffffff;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .grading-block.valence-block {
+      border-left: 5px solid var(--primary);
+    }
+
+    .grading-block.strength-block {
+      border-left: 5px solid #d97706;
+    }
+
+    .grading-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .grading-q-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .verdict-pill.pass {
+      background-color: var(--emerald-badge);
+      color: var(--emerald-text);
+    }
+
+    .verdict-pill.partial {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .verdict-pill.review {
+      background-color: var(--rose-badge);
+      color: var(--rose-text);
+    }
+
+    .user-answer-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+    }
+
+    .user-answer-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 0.2rem;
+    }
+
+    .model-answer-box {
+      background-color: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 0.7rem;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .strength-block .model-answer-box {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .model-answer-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .strength-block .model-answer-title {
+      color: #b45309;
+    }
+
+    .model-answer-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .rubric-comment {
+      font-size: 0.83rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+    }
+
+    .kw-chip {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.4rem;
+    }
+
+    .kw-chip.hit {
+      background-color: var(--emerald-badge);
+      color: var(--emerald-text);
+    }
+
+    .kw-chip.miss {
+      background-color: var(--bg-subtle);
+      color: #64748b;
+    }
+
+    /* 次へボタン */
+    .next-btn {
+      width: 100%;
+      padding: 0.95rem;
+      border-radius: 0.8rem;
+      border: none;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s;
+    }
+
+    .next-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* クリア画面 */
+    .clear-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.35rem;
+      padding: 2rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .trophy-circle {
+      width: 4.75rem;
+      height: 4.75rem;
+      border-radius: 9999px;
+      background-color: var(--emerald-badge);
+      color: #059669;
+      font-size: 2.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background-color: var(--emerald-bg);
+      color: var(--emerald-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 0.4rem;
+    }
+
+    .clear-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 0.25rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 0.9rem;
+      padding: 0.85rem 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 0.15rem;
+    }
+
+    .stat-value.indigo { color: var(--primary); }
+    .stat-value.emerald { color: #059669; }
+
+    .stat-unit {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    /* 復習リスト */
+    .weak-section {
+      width: 100%;
+      max-width: 620px;
+      text-align: left;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 1rem;
+      padding: 1.1rem;
+    }
+
+    .weak-heading {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--amber-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .weak-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .weak-item {
+      background-color: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 0.75rem;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .weak-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .weak-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .weak-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tag-formula {
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.35rem;
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tag-valence {
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.35rem;
+      background-color: var(--bg-subtle);
+      color: #334155;
+    }
+
+    .tag-strength {
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.35rem;
+      background-color: var(--rose-badge);
+      color: var(--rose-text);
+    }
+
+    .weak-exp {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .perfect-banner {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 0.9rem;
+      padding: 0.95rem 1rem;
+      color: var(--emerald-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .clear-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .restart-btn {
+      padding: 0.9rem 1.75rem;
+      border-radius: 0.95rem;
+      border: none;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s;
+    }
+
+    .restart-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .next-chapter-btn {
+      padding: 0.9rem 1.75rem;
+      border-radius: 0.95rem;
+      border: 2px solid var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .next-chapter-btn:hover {
+      background-color: #e0e7ff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">H<sup>+</sup></div>
+        <div>
+          <h1 class="brand-title">高校化学基礎：酸と塩基マスター</h1>
+          <p id="headerSubtitle" class="brand-subtitle">第1章：化学式・価数・強弱を覚えよう（全18物質）</p>
+        </div>
+      </div>
+
+      <button id="soundToggleBtn" type="button" class="sound-btn" title="効果音のオン/オフ">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">効果音 ON</span>
+      </button>
+    </div>
+
+    <!-- 章選択タブ -->
+    <nav class="chapter-nav" aria-label="章の切り替え">
+      <div class="chapter-nav-inner">
+        <button id="tabCh1" type="button" class="chapter-tab active">
+          <span>第1章 化学式・価数・強弱を覚えよう</span>
+          <span class="chapter-badge">全18問</span>
+        </button>
+        <button id="tabCh2" type="button" class="chapter-tab">
+          <span>第2章 価数と強弱の意味を考えよう</span>
+          <span class="chapter-badge">全12種＋記述</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 進捗バーエリア -->
+    <div class="progress-area">
+      <div class="progress-inner">
+        <div class="progress-stats">
+          <div class="progress-stats-left">
+            <span>習得済み: <strong id="clearedCount" class="highlight">0</strong> / <span id="totalCountText">18</span> <span id="unitText">物質</span></span>
+            <span class="divider">|</span>
+            <span>残り: <strong id="remainingCount" class="dark">18</strong> 問</span>
+          </div>
+          <div>
+            <span>解答回数: <strong id="attemptCount" class="dark">0</strong> 回</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+
+    <!-- ==================== 第1章 クイズ出題画面 ==================== -->
+    <div id="quizViewCh1" class="quiz-stack animate-fade-in">
+      <section class="card question-card">
+        <div class="prompt-pill">次の物質の「化学式」「価数」「強弱」をすべて選ぼう</div>
+        <h2 id="substanceName" class="substance-title">塩化水素</h2>
+        <div>
+          <span id="retryBadgeCh1" class="retry-badge hidden">⚠️ 復習問題（前回不正解）</span>
+        </div>
+      </section>
+
+      <!-- 1. 化学式 -->
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">1</span>
+            化学式を選ぶ
+          </h3>
+          <span id="statusFormula" class="status-tag">未選択</span>
+        </div>
+        <div id="formulaOptions" class="grid-4"></div>
+      </section>
+
+      <!-- 2. 価数 -->
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">2</span>
+            価数を選ぶ
+          </h3>
+          <span id="statusValence" class="status-tag">未選択</span>
+        </div>
+        <div id="valenceOptions" class="grid-3">
+          <button type="button" data-valence="1価" class="option-btn valence-btn">1価</button>
+          <button type="button" data-valence="2価" class="option-btn valence-btn">2価</button>
+          <button type="button" data-valence="3価" class="option-btn valence-btn">3価</button>
+        </div>
+      </section>
+
+      <!-- 3. 強弱 -->
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">3</span>
+            酸・塩基の強弱を選ぶ
+          </h3>
+          <span id="statusStrength" class="status-tag">未選択</span>
+        </div>
+        <div id="strengthOptions" class="grid-4">
+          <button type="button" data-strength="強酸" class="option-btn strength-btn">強酸</button>
+          <button type="button" data-strength="弱酸" class="option-btn strength-btn">弱酸</button>
+          <button type="button" data-strength="強塩基" class="option-btn strength-btn">強塩基</button>
+          <button type="button" data-strength="弱塩基" class="option-btn strength-btn">弱塩基</button>
+        </div>
+      </section>
+
+      <!-- 解答ボタン -->
+      <div id="submitAreaCh1">
+        <button id="submitBtnCh1" type="button" disabled class="submit-btn">
+          3つすべて選択してください
+        </button>
+      </div>
+
+      <!-- 判定フィードバックエリア（第1章） -->
+      <div id="feedbackAreaCh1" class="feedback-card hidden animate-fade-in">
+        <div class="feedback-header">
+          <div id="feedbackIconCh1" class="feedback-icon">○</div>
+          <div>
+            <h4 id="feedbackTitleCh1" class="feedback-title"></h4>
+            <p id="feedbackSubtitleCh1" class="feedback-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="comparison-box">
+          <div class="comp-row comp-head">
+            <div>項目</div>
+            <div>あなたの解答</div>
+            <div>正解</div>
+          </div>
+          <div class="comp-body">
+            <div class="comp-row">
+              <div class="comp-label">化学式</div>
+              <div id="resUserFormula" class="chem-formula comp-cell"></div>
+              <div id="resCorrectFormula" class="chem-formula comp-cell ans"></div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-label">価数</div>
+              <div id="resUserValence" class="comp-cell"></div>
+              <div id="resCorrectValence" class="comp-cell ans"></div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-label">強弱</div>
+              <div id="resUserStrength" class="comp-cell"></div>
+              <div id="resCorrectStrength" class="chem-cell ans"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <div class="exp-heading">💡 電離式・覚え方のワンポイント</div>
+          <div id="ionizationTextCh1" class="chem-formula ionization-pill"></div>
+          <p id="explanationTextCh1" class="exp-text"></p>
+        </div>
+
+        <button id="nextBtnCh1" type="button" class="next-btn">
+          <span id="nextBtnTextCh1">次の問題へ</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 第2章 クイズ出題画面 ==================== -->
+    <div id="quizViewCh2" class="quiz-stack hidden animate-fade-in">
+      <section class="card question-card">
+        <div class="prompt-pill">次の分類の「価数」と「強弱」の意味を表すイラストを選ぼう</div>
+        <h2 id="ch2PromptTitle" class="substance-title">1価の強酸</h2>
+        <p class="question-subhint">電離前の1分子に含まれる数と、電離後の分かれ方に注目して6択から1つ選んでください</p>
+        <div>
+          <span id="retryBadgeCh2" class="retry-badge hidden">⚠️ 復習問題（前回不正解）</span>
+        </div>
+      </section>
+
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">図</span>
+            <span id="ch2SectionHeading">酸の電離モデル図を選ぶ（6択）</span>
+          </h3>
+          <span id="statusDiagram" class="status-tag">未選択</span>
+        </div>
+
+        <!-- 出題対象に応じて自動切り替えされる分類バナー -->
+        <div id="autoCategoryBanner" class="auto-category-banner acid">
+          <span id="autoCategoryDot" class="mode-dot acid"></span>
+          <span id="autoCategoryText">出題対象に合わせて「酸のモデル図（1価〜3価 × 強・弱の6択）」を表示中</span>
+        </div>
+
+        <!-- 図の見方ガイド -->
+        <div class="diagram-legend">
+          <span class="legend-item"><span class="legend-chip" style="background:#ef4444;"></span>H⁺（水素イオン）</span>
+          <span class="legend-item"><span class="legend-chip" style="background:#3b82f6;"></span>OH⁻（水酸化物イオン）</span>
+          <span class="legend-item"><span class="legend-chip" style="background:#94a3b8;"></span>相手イオン（陰イオン・陽イオン）</span>
+        </div>
+
+        <!-- 自動切り替えされた6択イラストグリッド -->
+        <div id="diagramOptionsGrid" class="diagram-grid-6"></div>
+      </section>
+
+      <!-- 解答ボタン（第2章） -->
+      <div id="submitAreaCh2">
+        <button id="submitBtnCh2" type="button" disabled class="submit-btn">
+          イラストを1つ選択してください
+        </button>
+      </div>
+
+      <!-- 判定フィードバックエリア（第2章） -->
+      <div id="feedbackAreaCh2" class="feedback-card hidden animate-fade-in">
+        <div class="feedback-header">
+          <div id="feedbackIconCh2" class="feedback-icon">○</div>
+          <div>
+            <h4 id="feedbackTitleCh2" class="feedback-title"></h4>
+            <p id="feedbackSubtitleCh2" class="feedback-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="comparison-box">
+          <div class="comp-row comp-head">
+            <div>項目</div>
+            <div>あなたの選択</div>
+            <div>正解</div>
+          </div>
+          <div class="comp-body">
+            <div class="comp-row">
+              <div class="comp-label">分類</div>
+              <div id="resUserTypeCh2" class="comp-cell"></div>
+              <div id="resCorrectTypeCh2" class="comp-cell ans"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch2-answer-visual">
+          <div class="ch2-answer-label">
+            <span>✅ 正解の電離モデル図</span>
+            <span id="ch2AnswerTag"></span>
+          </div>
+          <div id="ch2AnswerSvgWrap" class="diagram-svg-wrap"></div>
+        </div>
+
+        <div class="explanation-box">
+          <div class="exp-heading">💡 価数と強弱の意味の解説</div>
+          <p id="explanationTextCh2" class="exp-text"></p>
+        </div>
+
+        <button id="nextBtnCh2" type="button" class="next-btn">
+          <span id="nextBtnTextCh2">次の問題へ</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 第2章 全12問正解後の記述問題＆自動判定・模範解答画面 ==================== -->
+    <div id="essayViewCh2" class="quiz-stack hidden animate-fade-in">
+      <section class="card question-card">
+        <div class="prompt-pill synthesis">全12種類のモデル図クリア達成！記述問題にチャレンジ</div>
+        <h2 class="substance-title">価数と強弱の関係を記述しよう</h2>
+        <p class="question-subhint">次の2つの記述問題に答えると、自動判定と模範解答が表示されます。</p>
+      </section>
+
+      <!-- 記述問題 1：価数は何と関係があるか？ -->
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">問1</span>
+            価数は何と関係があるか？
+          </h3>
+          <span id="statusEssayValence" class="status-tag">未記述</span>
+        </div>
+        <textarea id="essayValenceInput" class="essay-textarea"></textarea>
+        <div class="essay-footer-row">
+          <span id="charCountValence">0 文字</span>
+        </div>
+      </section>
+
+      <!-- 記述問題 2：酸・塩基の強弱は何と関係があるか？ -->
+      <section class="card select-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="step-badge">問2</span>
+            酸・塩基の強弱は何と関係があるか？
+          </h3>
+          <span id="statusEssayStrength" class="status-tag">未記述</span>
+        </div>
+        <textarea id="essayStrengthInput" class="essay-textarea"></textarea>
+        <div class="essay-footer-row">
+          <span id="charCountStrength">0 文字</span>
+        </div>
+      </section>
+
+      <!-- 自動判定ボタン -->
+      <div id="submitAreaEssay">
+        <button id="submitBtnEssay" type="button" disabled class="submit-btn">
+          2つの記述を入力してください
+        </button>
+      </div>
+
+      <!-- 自動判定結果＆模範解答エリア -->
+      <div id="essayResultBox" class="essay-eval-card hidden animate-fade-in">
+        <div class="eval-banner">
+          <span class="eval-badge">AUTO GRADING & MODEL ANSWER</span>
+          <h3 id="evalBannerTitle" class="eval-title">自動判定結果と模範解答</h3>
+          <p id="evalBannerSub" class="eval-sub"></p>
+        </div>
+
+        <!-- 問1 自動判定＆模範解答 -->
+        <div class="grading-block valence-block">
+          <div class="grading-top-row">
+            <h4 class="grading-q-label">問1：価数は何と関係があるか？</h4>
+            <span id="verdictValencePill" class="verdict-pill pass">判定</span>
+          </div>
+
+          <div>
+            <div class="user-answer-caption">あなたの記述</div>
+            <div id="userValenceDisplay" class="user-answer-box"></div>
+          </div>
+
+          <div class="model-answer-box">
+            <div class="model-answer-title">📘 模範解答（価数）</div>
+            <p class="model-answer-text">
+              酸・塩基1分子（1単位）あたりに生じうる H⁺ や OH⁻ の数と関係がある（1価・2価・3価）。
+            </p>
+          </div>
+
+          <p id="commentValence" class="rubric-comment"></p>
+          <div id="chipsValence" class="keyword-chips"></div>
+        </div>
+
+        <!-- 問2 自動判定＆模範解答 -->
+        <div class="grading-block strength-block">
+          <div class="grading-top-row">
+            <h4 class="grading-q-label">問2：酸・塩基の強弱は何と関係があるか？</h4>
+            <span id="verdictStrengthPill" class="verdict-pill pass">判定</span>
+          </div>
+
+          <div>
+            <div class="user-answer-caption">あなたの記述</div>
+            <div id="userStrengthDisplay" class="user-answer-box"></div>
+          </div>
+
+          <div class="model-answer-box">
+            <div class="model-answer-title">📙 模範解答（酸・塩基の強弱）</div>
+            <p class="model-answer-text">
+              水中で溶質全体のうち電離している割合（電離度 α の大きさ）と関係がある。電離度が大きいほど強く、小さいほど弱い。
+            </p>
+          </div>
+
+          <p id="commentStrength" class="rubric-comment"></p>
+          <div id="chipsStrength" class="keyword-chips"></div>
+        </div>
+
+        <button id="goToCh2ClearBtn" type="button" class="next-btn">
+          <span>第2章の成績・復習リストを見る</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 全問クリア画面（共通） ==================== -->
+    <div id="clearView" class="clear-card hidden animate-fade-in">
+      <div class="trophy-circle">🎉</div>
+      <div>
+        <span class="clear-badge">ALL CLEAR!</span>
+        <h2 id="clearTitle" class="clear-title">第1章 完全制覇！</h2>
+        <p id="clearDesc" class="clear-desc">高校化学基礎の重要な酸と塩基をすべてマスターしました。</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statLabelCount" class="stat-label">習得数</div>
+          <div id="finalCleared" class="stat-value indigo">18<span class="stat-unit"> / 18</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">総解答回数</div>
+          <div id="finalAttempts" class="stat-value">18<span class="stat-unit"> 回</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">正答率</div>
+          <div id="finalAccuracy" class="stat-value emerald">100<span class="stat-unit"> %</span></div>
+        </div>
+      </div>
+
+      <div id="weakListSection" class="weak-section">
+        <h3 id="weakHeading" class="weak-heading">📌 今回1回以上間違えた問題（重点復習リスト）</h3>
+        <div id="weakListContainer" class="weak-list"></div>
+      </div>
+
+      <div id="perfectBanner" class="perfect-banner hidden">
+        ✨ ミスなしの一発完全クリアです！素晴らしい理解度です！
+      </div>
+
+      <div class="clear-actions">
+        <button id="restartBtn" type="button" class="restart-btn">
+          🔄 この章にもう一度挑戦する
+        </button>
+        <button id="switchOtherChapterBtn" type="button" class="next-chapter-btn">
+          第2章（価数と強弱の意味を考えよう）へ進む →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    高校化学基礎 学習用Webアプリ ｜ 第1章：化学式・価数・強弱を覚えよう ／ 第2章：価数と強弱の意味を考えよう
+  </footer>
+
+  <script>
+    /**
+     * ============================================================
+     * 第1章 データ定義（全18物質）
+     * ============================================================
+     */
+    const SUBSTANCES = [
+      {
+        id: 1,
+        name: "塩化水素",
+        formula: "HCl",
+        distractors: ["HCl2", "H2Cl", "ClH"],
+        valence: "1価",
+        strength: "強酸",
+        ionization: "HCl → H+ + Cl-",
+        explanation: "水に溶けて塩酸となり、ほぼ完全に電離する代表的な1価の強酸です。水素イオン H+ を1個出します。"
+      },
+      {
+        id: 2,
+        name: "硝酸",
+        formula: "HNO3",
+        distractors: ["HNO2", "H2NO3", "HNO4"],
+        valence: "1価",
+        strength: "強酸",
+        ionization: "HNO3 → H+ + NO3-",
+        explanation: "HCl・H2SO4 と並ぶ「3大強酸」の1つです。硝酸イオン NO3- は1価の陰イオンなので、H+ を1個出す1価の強酸です。"
+      },
+      {
+        id: 3,
+        name: "硫酸",
+        formula: "H2SO4",
+        distractors: ["HSO4", "H2SO3", "H3SO4"],
+        valence: "2価",
+        strength: "強酸",
+        ionization: "H2SO4 → 2H+ + SO4^2-",
+        explanation: "3大強酸の中で唯一の「2価の強酸」です。硫酸イオン SO4^2- が2価の陰イオンであるため、H+ を2個出します。"
+      },
+      {
+        id: 4,
+        name: "フッ化水素",
+        formula: "HF",
+        distractors: ["HF2", "H2F", "FH"],
+        valence: "1価",
+        strength: "弱酸",
+        ionization: "HF ⇄ H+ + F-",
+        explanation: "同じハロゲン化水素の HCl・HBr・HI は強酸ですが、HF だけは分子間力（水素結合）や結合の強さにより電離度が小さく「1価の弱酸」になります。頻出のひっかけポイントです！"
+      },
+      {
+        id: 5,
+        name: "酢酸",
+        formula: "CH3COOH",
+        distractors: ["CH3COO", "CH3OH", "C2H5COOH"],
+        valence: "1価",
+        strength: "弱酸",
+        ionization: "CH3COOH ⇄ CH3COO- + H+",
+        explanation: "分子中に H原子が4個ありますが、電離して H+ になるのは末尾の -COOH の H だけです。したがって「1価の弱酸」です。"
+      },
+      {
+        id: 6,
+        name: "硫化水素",
+        formula: "H2S",
+        distractors: ["HS", "H2SO4", "H3S"],
+        valence: "2価",
+        strength: "弱酸",
+        ionization: "H2S ⇄ 2H+ + S^2-",
+        explanation: "硫化物イオン S^2- に H+ が2個結びついた「2価の弱酸」です。腐卵臭のある気体で、水溶液は弱酸性を示します。"
+      },
+      {
+        id: 7,
+        name: "炭酸",
+        formula: "H2CO3",
+        distractors: ["HCO3", "H2CO2", "H3CO3"],
+        valence: "2価",
+        strength: "弱酸",
+        ionization: "H2CO3 ⇄ 2H+ + CO3^2-",
+        explanation: "二酸化炭素が水に溶けて生じる「2価の弱酸」です。炭酸イオン CO3^2- の価数（2価）から H が2個つくと覚えましょう。"
+      },
+      {
+        id: 8,
+        name: "シュウ酸",
+        formula: "(COOH)2",
+        distractors: ["COOH", "(COOH)3", "CH3COOH"],
+        valence: "2価",
+        strength: "弱酸",
+        ionization: "(COOH)2 ⇄ 2H+ + (COO-)2",
+        explanation: "カルボキシ基 -COOH が2つ直接つながった構造をしており、2個の H+ を放出する「2価の弱酸」です。中和滴定の標準溶液としてもよく出題されます。"
+      },
+      {
+        id: 9,
+        name: "リン酸",
+        formula: "H3PO4",
+        distractors: ["HPO4", "H2PO4", "H3PO3"],
+        valence: "3価",
+        strength: "弱酸",
+        ionization: "H3PO4 ⇄ 3H+ + PO4^3-",
+        explanation: "高校化学基礎で登場する代表的な「3価の弱酸」です。リン酸イオン PO4^3- が3価の陰イオンなので H が3個つきます。"
+      },
+      {
+        id: 10,
+        name: "水酸化ナトリウム",
+        formula: "NaOH",
+        distractors: ["Na(OH)2", "Na2OH", "NaO"],
+        valence: "1価",
+        strength: "強塩基",
+        ionization: "NaOH → Na+ + OH-",
+        explanation: "1族（アルカリ金属）の水酸化物で、水に溶けてほぼ完全に電離する「1価の強塩基」です。"
+      },
+      {
+        id: 11,
+        name: "水酸化カリウム",
+        formula: "KOH",
+        distractors: ["K(OH)2", "K2OH", "Ca(OH)2"],
+        valence: "1価",
+        strength: "強塩基",
+        ionization: "KOH → K+ + OH-",
+        explanation: "NaOH と同じ1族（アルカリ金属）の水酸化物で、代表的な「1価の強塩基」です。"
+      },
+      {
+        id: 12,
+        name: "水酸化カルシウム",
+        formula: "Ca(OH)2",
+        distractors: ["CaOH", "CaOH2", "Ca2OH"],
+        valence: "2価",
+        strength: "強塩基",
+        ionization: "Ca(OH)2 → Ca^2+ + 2OH-",
+        explanation: "2族（アルカリ土類金属）の水酸化物です。水には少ししか溶けませんが、溶けた分は完全に電離するため「2価の強塩基」に分類されます。"
+      },
+      {
+        id: 13,
+        name: "水酸化バリウム",
+        formula: "Ba(OH)2",
+        distractors: ["BaOH", "BaOH2", "Ba(OH)3"],
+        valence: "2価",
+        strength: "強塩基",
+        ionization: "Ba(OH)2 → Ba^2+ + 2OH-",
+        explanation: "Ca(OH)2 と同じ2族（アルカリ土類金属）の水酸化物で、「2価の強塩基」です。強塩基は「1族と2族（Be, Mg除く）のOH」と覚えましょう！"
+      },
+      {
+        id: 14,
+        name: "アンモニア",
+        formula: "NH3",
+        distractors: ["NH4", "NH4OH", "NH2"],
+        valence: "1価",
+        strength: "弱塩基",
+        ionization: "NH3 + H2O ⇄ NH4+ + OH-",
+        explanation: "化学式に OH を含みませんが、水分子から H+ を1個受け取って OH- を1個生じるため「1価の弱塩基」になります。"
+      },
+      {
+        id: 15,
+        name: "水酸化マグネシウム",
+        formula: "Mg(OH)2",
+        distractors: ["MgOH", "MgOH2", "Mg(OH)3"],
+        valence: "2価",
+        strength: "弱塩基",
+        ionization: "Mg(OH)2 ⇄ Mg^2+ + 2OH-",
+        explanation: "同じ2族でも Ca・Sr・Ba は強塩基ですが、Mg(OH)2 は電離度が小さく「2価の弱塩基」です。テストで狙われやすい例外です！"
+      },
+      {
+        id: 16,
+        name: "水酸化銅（Ⅱ）",
+        formula: "Cu(OH)2",
+        distractors: ["CuOH", "CuOH2", "Cu2OH"],
+        valence: "2価",
+        strength: "弱塩基",
+        ionization: "Cu(OH)2 ⇄ Cu^2+ + 2OH-",
+        explanation: "（Ⅱ）は銅イオンが2価（Cu^2+）であることを表しています。OH- が2個つくので「2価の弱塩基」です。"
+      },
+      {
+        id: 17,
+        name: "水酸化鉄（Ⅱ）",
+        formula: "Fe(OH)2",
+        distractors: ["FeOH", "Fe(OH)3", "FeOH2"],
+        valence: "2価",
+        strength: "弱塩基",
+        ionization: "Fe(OH)2 ⇄ Fe^2+ + 2OH-",
+        explanation: "（Ⅱ）なので鉄イオンは Fe^2+ です。水酸化鉄（Ⅲ）Fe(OH)3 と区別して「2価の弱塩基」と答えましょう。"
+      },
+      {
+        id: 18,
+        name: "水酸化アルミニウム",
+        formula: "Al(OH)3",
+        distractors: ["Al(OH)2", "AlOH3", "AlOH"],
+        valence: "3価",
+        strength: "弱塩基",
+        ionization: "Al(OH)3 ⇄ Al^3+ + 3OH-",
+        explanation: "アルミニウムイオン Al^3+ は3価の陽イオンなので OH- が3個つきます。代表的な「3価の弱塩基」です。"
+      }
+    ];
+
+    /**
+     * ============================================================
+     * 第2章 データ定義（全12種：価数と強弱の意味を考えよう）
+     * 出題問題が「酸」なら酸の6択のみ、「塩基」なら塩基の6択のみを自動提示。
+     * ============================================================
+     */
+    const IONIZATION_MODELS = [
+      {
+        id: "acid-1-strong",
+        category: "acid",
+        valence: 1,
+        isStrong: true,
+        label: "1価の強酸",
+        explanation: "【価数の意味】1分子の中に電離できる H が1個含まれています。【強弱の意味】強酸は電離度がほぼ1（約100%）なので、水溶液中ではすべての分子が H⁺ と1価の陰イオンに完全に分かれています。"
+      },
+      {
+        id: "acid-1-weak",
+        category: "acid",
+        valence: 1,
+        isStrong: false,
+        label: "1価の弱酸",
+        explanation: "【価数の意味】1分子の中に電離できる H が1個含まれています。【強弱の意味】弱酸は電離度が非常に小さいため、ほとんどの分子は H がくっついたまま存在し、ごく一部だけが H⁺ を放出して電離しています。"
+      },
+      {
+        id: "acid-2-strong",
+        category: "acid",
+        valence: 2,
+        isStrong: true,
+        label: "2価の強酸",
+        explanation: "【価数の意味】1分子の中に H が2個含まれています。【強弱の意味】強酸は電離度が大きく、分子がバラバラに電離して1分子あたり2個の H⁺ と2価の陰イオンに分かれています。"
+      },
+      {
+        id: "acid-2-weak",
+        category: "acid",
+        valence: 2,
+        isStrong: false,
+        label: "2価の弱酸",
+        explanation: "【価数の意味】1分子の中に H が2個含まれています。【強弱の意味】弱酸は電離度が非常に小さいため、ほとんどの分子は2個の H がくっついたまま残っており、ごく一部だけが電離しています。"
+      },
+      {
+        id: "acid-3-strong",
+        category: "acid",
+        valence: 3,
+        isStrong: true,
+        label: "3価の強酸",
+        explanation: "【価数の意味】1分子の中に H が3個含まれています。【強弱の意味】強酸は電離度がほぼ1であるため、1分子あたり3個の H⁺ と3価の陰イオンに大きく電離しています。"
+      },
+      {
+        id: "acid-3-weak",
+        category: "acid",
+        valence: 3,
+        isStrong: false,
+        label: "3価の弱酸",
+        explanation: "【価数の意味】1分子の中に H が3個含まれています。【強弱の意味】弱酸は電離度が非常に小さいため、ほとんどの分子は3個の H がくっついたまま存在し、ごく一部だけが電離しています。"
+      },
+      {
+        id: "base-1-strong",
+        category: "base",
+        valence: 1,
+        isStrong: true,
+        label: "1価の強塩基",
+        explanation: "【価数の意味】1単位（1分子）の中に OH が1個含まれています。【強弱の意味】強塩基は電離度がほぼ1（約100%）なので、水溶液中ではすべてが1価の陽イオンと OH⁻ に完全に分かれています。"
+      },
+      {
+        id: "base-1-weak",
+        category: "base",
+        valence: 1,
+        isStrong: false,
+        label: "1価の弱塩基",
+        explanation: "【価数の意味】1単位あたり1個の OH⁻ を生じるつくりになっています。【強弱の意味】弱塩基は電離度が非常に小さいため、ほとんどは電離せずにくっついたまま残っており、ごく一部だけが OH⁻ を生じています。"
+      },
+      {
+        id: "base-2-strong",
+        category: "base",
+        valence: 2,
+        isStrong: true,
+        label: "2価の強塩基",
+        explanation: "【価数の意味】1単位の中に OH が2個含まれています。【強弱の意味】強塩基は電離度がほぼ1なので、2価の陽イオン1個と OH⁻ 2個に完全に分かれて存在しています。"
+      },
+      {
+        id: "base-2-weak",
+        category: "base",
+        valence: 2,
+        isStrong: false,
+        label: "2価の弱塩基",
+        explanation: "【価数の意味】1単位の中に OH が2個含まれています。【強弱の意味】弱塩基は電離度が非常に小さいため、ほとんどは OH が2個くっついたまま存在し、ごく一部だけが電離しています。"
+      },
+      {
+        id: "base-3-strong",
+        category: "base",
+        valence: 3,
+        isStrong: true,
+        label: "3価の強塩基",
+        explanation: "【価数の意味】1単位の中に OH が3個含まれています。【強弱の意味】強塩基は電離度がほぼ1なので、3価の陽イオン1個と OH⁻ 3個に完全に分かれて存在しています。"
+      },
+      {
+        id: "base-3-weak",
+        category: "base",
+        valence: 3,
+        isStrong: false,
+        label: "3価の弱塩基",
+        explanation: "【価数の意味】1単位の中に OH が3個含まれています。【強弱の意味】弱塩基は電離度が非常に小さいため、ほとんどは OH が3個くっついたまま存在し、ごく一部だけが電離しています。"
+      }
+    ];
+
+    /**
+     * 電離前・電離後の状態を表す見やすいSVGイラストを生成する関数
+     */
+    function buildModelSVG(model) {
+      const isAcid = model.category === "acid";
+      const v = model.valence;
+      const strong = model.isStrong;
+
+      const smallFill = isAcid ? "#ef4444" : "#3b82f6";
+      const smallStroke = isAcid ? "#b91c1c" : "#1d4ed8";
+      const smallText = isAcid ? "H" : "OH";
+      const smallIonText = isAcid ? "H⁺" : "OH⁻";
+
+      const coreFill = "#e2e8f0";
+      const coreStroke = "#475569";
+      const coreCharge = isAcid
+        ? (v === 1 ? "⁻" : v === 2 ? "²⁻" : "³⁻")
+        : (v === 1 ? "⁺" : v === 2 ? "²⁺" : "³⁺");
+      const coreIonLabel = (isAcid ? "A" : "M") + coreCharge;
+      const coreNeutralLabel = isAcid ? "A" : "M";
+
+      function drawBoundMolecule(cx, cy, scale = 1) {
+        const rCore = 13 * scale;
+        const rSmall = (isAcid ? 7.5 : 9) * scale;
+        const dist = rCore + rSmall - 1.5 * scale;
+
+        const angles = v === 1
+          ? [0]
+          : v === 2
+            ? [-35, 35]
+            : [-52, 0, 52];
+
+        let parts = "";
+        angles.forEach(deg => {
+          const rad = (deg * Math.PI) / 180;
+          const sx = cx + Math.cos(rad) * dist;
+          const sy = cy + Math.sin(rad) * dist;
+          parts += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${rSmall.toFixed(1)}" fill="${smallFill}" stroke="${smallStroke}" stroke-width="1.2"/>`;
+          parts += `<text x="${sx.toFixed(1)}" y="${(sy + 2.6 * scale).toFixed(1)}" text-anchor="middle" font-size="${(isAcid ? 8.5 : 7.2) * scale}" font-weight="700" fill="#ffffff">${smallText}</text>`;
+        });
+
+        parts += `<circle cx="${cx}" cy="${cy}" r="${rCore.toFixed(1)}" fill="${coreFill}" stroke="${coreStroke}" stroke-width="1.4"/>`;
+        parts += `<text x="${cx}" y="${(cy + 3.2 * scale).toFixed(1)}" text-anchor="middle" font-size="${9.5 * scale}" font-weight="700" fill="#1e293b">${coreNeutralLabel}</text>`;
+        return parts;
+      }
+
+      function drawDissociatedUnit(cx, cy, scale = 0.85) {
+        const rCore = 11.5 * scale;
+        const rSmall = (isAcid ? 7.5 : 8.8) * scale;
+        let parts = "";
+
+        const coreX = cx - 14 * scale;
+        parts += `<circle cx="${coreX.toFixed(1)}" cy="${cy}" r="${rCore.toFixed(1)}" fill="${coreFill}" stroke="${coreStroke}" stroke-width="1.2"/>`;
+        parts += `<text x="${coreX.toFixed(1)}" y="${(cy + 3 * scale).toFixed(1)}" text-anchor="middle" font-size="${8.5 * scale}" font-weight="700" fill="#1e293b">${coreIonLabel}</text>`;
+
+        const offsets = v === 1
+          ? [[12, 0]]
+          : v === 2
+            ? [[10, -8], [16, 8]]
+            : [[8, -10], [18, 0], [8, 10]];
+
+        offsets.forEach(([dx, dy]) => {
+          const sx = cx + dx * scale;
+          const sy = cy + dy * scale;
+          parts += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${rSmall.toFixed(1)}" fill="${smallFill}" stroke="${smallStroke}" stroke-width="1.1"/>`;
+          parts += `<text x="${sx.toFixed(1)}" y="${(sy + 2.4 * scale).toFixed(1)}" text-anchor="middle" font-size="${(isAcid ? 7.4 : 6.4) * scale}" font-weight="700" fill="#ffffff">${smallIonText}</text>`;
+        });
+
+        return parts;
+      }
+
+      const beforeY = 66;
+      const beforeUnit = drawBoundMolecule(v === 1 ? 52 : 46, beforeY, 1.05);
+
+      const arrowX1 = 114;
+      const arrowX2 = 194;
+      const degreeMain = strong ? "電離度 ≒ 1" : "電離度 ≪ 1";
+      const degreeSub = strong ? "ほぼ100%電離" : "ごく一部のみ電離";
+      const arrowColor = strong ? "#059669" : "#d97706";
+
+      const arrowSVG = strong
+        ? `
+          <line x1="${arrowX1}" y1="62" x2="${arrowX2 - 6}" y2="62" stroke="${arrowColor}" stroke-width="2.4"/>
+          <polygon points="${arrowX2},62 ${arrowX2 - 8},57 ${arrowX2 - 8},67" fill="${arrowColor}"/>
+        `
+        : `
+          <line x1="${arrowX1}" y1="58" x2="${arrowX2 - 5}" y2="58" stroke="${arrowColor}" stroke-width="1.8"/>
+          <polygon points="${arrowX2},58 ${arrowX2 - 7},54 ${arrowX2 - 7},61" fill="${arrowColor}"/>
+          <line x1="${arrowX1 + 5}" y1="66" x2="${arrowX2}" y2="66" stroke="${arrowColor}" stroke-width="1.8"/>
+          <polygon points="${arrowX1},66 ${arrowX1 + 7},63 ${arrowX1 + 7},70" fill="${arrowColor}"/>
+        `;
+
+      let afterContent = "";
+      if (strong) {
+        afterContent += drawDissociatedUnit(242, 34, 0.8);
+        afterContent += drawDissociatedUnit(298, 62, 0.8);
+        afterContent += drawDissociatedUnit(244, 88, 0.8);
+      } else {
+        afterContent += drawBoundMolecule(238, 36, 0.78);
+        afterContent += drawBoundMolecule(296, 52, 0.78);
+        afterContent += drawDissociatedUnit(254, 86, 0.78);
+      }
+
+      const afterStatusText = strong ? "すべてバラバラに電離" : "ほとんどくっついたまま";
+      const afterStatusColor = strong ? "#047857" : "#b45309";
+
+      return `
+        <svg viewBox="0 0 348 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="電離モデル図">
+          <rect x="4" y="6" width="104" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="56" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">電離前（1分子）</text>
+          ${beforeUnit}
+          <text x="56" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="${smallStroke}">${smallText} が ${v}個結合</text>
+
+          <rect x="112" y="24" width="84" height="22" rx="5" fill="${strong ? "#ecfdf5" : "#fffbeb"}" stroke="${strong ? "#a7f3d0" : "#fde68a"}" stroke-width="1"/>
+          <text x="154" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="${arrowColor}">${degreeMain}</text>
+          ${arrowSVG}
+          <text x="154" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">${degreeSub}</text>
+
+          <rect x="200" y="6" width="144" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="272" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">電離後（水中）</text>
+          ${afterContent}
+          <text x="272" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="${afterStatusColor}">${afterStatusText}</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * 化学式・イオン式をHTMLに整形
+     */
+    function formatChemHTML(str) {
+      let html = str.replace(/\^([0-9]*[+-])/g, '<sup>$1</sup>');
+      html = html.replace(/([A-Za-z0-9\)])([+-])(?=\s|$)/g, '$1<sup>$2</sup>');
+      html = html.replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');
+      return html;
+    }
+
+    /**
+     * 記述問題の自動判定ロジック
+     */
+    function evaluateValenceEssay(text) {
+      const normalized = text.replace(/\s+/g, "").toLowerCase();
+
+      const hasIonOrSpecies =
+        /h\+|水素イオン|oh-|水酸化物イオン|イオン|h原子|oh基|水酸基|原子|粒子|成分/.test(normalized);
+      const hasCountOrUnit =
+        /数|個数|本数|量|1分子|1単位|分子あたり|単位あたり|1個|2個|3個|1価|2価|3価|放出|生じる|出す|含ま|結びつ|つ[いく]/.test(normalized);
+      const mentionsDegreeInstead =
+        /電離度|電離する割合|割合/.test(normalized) && !hasIonOrSpecies;
+
+      const chips = [
+        { label: "H⁺ / OH⁻・イオン", hit: hasIonOrSpecies },
+        { label: "数・個数・1分子あたり", hit: hasCountOrUnit }
+      ];
+
+      if (hasIonOrSpecies && hasCountOrUnit) {
+        return {
+          status: "pass",
+          badgeText: "◎ よく書けています",
+          comment: "1分子（1単位）あたりに生じる H⁺ や OH⁻ の「数」と関係することがしっかり捉えられています。模範解答と照らし合わせて仕上げましょう。",
+          chips
+        };
+      }
+
+      if (mentionsDegreeInstead) {
+        return {
+          status: "review",
+          badgeText: "△ 強弱（電離度）と混同注意",
+          comment: "「割合（電離度）」は酸・塩基の強弱に関係するポイントです。価数は電離度の大きさではなく、「1分子（1単位）あたりに生じうる H⁺ や OH⁻ の数」と関係します。",
+          chips
+        };
+      }
+
+      if (hasIonOrSpecies || hasCountOrUnit || normalized.length >= 8) {
+        return {
+          status: "partial",
+          badgeText: "○ 要点をおさえています",
+          comment: hasIonOrSpecies
+            ? "イオンや粒子に触れられています。さらに「1分子（1単位）あたりの数（1価・2価・3価）」を明記すると模範解答に近づきます。"
+            : "数の観点に触れられています。さらに「H⁺ や OH⁻（水素イオン・水酸化物イオン）の数」であることを明記しましょう。",
+          chips
+        };
+      }
+
+      return {
+        status: "review",
+        badgeText: "△ 模範解答を確認しよう",
+        comment: "価数は「1分子（1単位）あたりに生じうる H⁺ や OH⁻ の数」に関係します。下の模範解答を確認しましょう。",
+        chips
+      };
+    }
+
+    function evaluateStrengthEssay(text) {
+      const normalized = text.replace(/\s+/g, "").toLowerCase();
+
+      const hasDegreeOrRatio =
+        /電離度|割合|比率|程度|どれだけ|ほとんど|一部|完全|α|アルファ/.test(normalized);
+      const hasIonizeConcept =
+        /電離|イオンに分かれ|イオン化|解離|分かれ|溶け/.test(normalized);
+      const mentionsValenceInstead =
+        /(h\+|oh-|水素イオン|水酸化物イオン)の数/.test(normalized) && !hasDegreeOrRatio;
+
+      const chips = [
+        { label: "電離・イオンに分かれること", hit: hasIonizeConcept },
+        { label: "割合・電離度", hit: hasDegreeOrRatio }
+      ];
+
+      if (hasDegreeOrRatio && hasIonizeConcept) {
+        return {
+          status: "pass",
+          badgeText: "◎ よく書けています",
+          comment: "水中で電離している「割合（電離度）」と関係することが正確に記述できています。電離度が大きいほど強酸・強塩基、小さいほど弱酸・弱塩基になります。",
+          chips
+        };
+      }
+
+      if (mentionsValenceInstead) {
+        return {
+          status: "review",
+          badgeText: "△ 価数と混同注意",
+          comment: "H⁺ や OH⁻ の「数」は価数に関係するポイントです。酸・塩基の強弱は、数そのものではなく「溶質全体のうち電離している割合（電離度）」と関係します。",
+          chips
+        };
+      }
+
+      if (hasDegreeOrRatio || hasIonizeConcept || normalized.length >= 8) {
+        return {
+          status: "partial",
+          badgeText: "○ 要点をおさえています",
+          comment: hasIonizeConcept
+            ? "「電離」に触れられています。さらに「電離している割合（電離度）」という言葉を加えるとより明確になります。"
+            : "「割合」の視点が入っています。さらに「水中で電離している割合（電離度）」であることを明記しましょう。",
+          chips
+        };
+      }
+
+      return {
+        status: "review",
+        badgeText: "△ 模範解答を確認しよう",
+        comment: "酸・塩基の強弱は「水中で電離している割合（電離度）」と関係します。下の模範解答を確認しましょう。",
+        chips
+      };
+    }
+
+    /**
+     * Web Audio API 効果音
+     */
+    class SoundEffects {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      playCorrect() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [659.25, 1046.50].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.13 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.13);
+          osc.stop(now + idx * 0.13 + 0.36);
+        });
+      }
+      playWrong() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(155, now + 0.25);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+      playClear() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.1 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.1);
+          osc.stop(now + idx * 0.1 + 0.46);
+        });
+      }
+    }
+
+    const sound = new SoundEffects();
+
+    /**
+     * アプリ状態管理
+     */
+    const appState = {
+      activeChapter: 1,
+      ch1: {
+        remainingIds: [],
+        clearedIds: new Set(),
+        missedIds: new Set(),
+        currentItem: null,
+        selectedFormula: null,
+        selectedValence: null,
+        selectedStrength: null,
+        attempts: 0,
+        isAnswered: false,
+        isCleared: false
+      },
+      ch2: {
+        remainingIds: [],
+        clearedIds: new Set(),
+        missedIds: new Set(),
+        currentItem: null,
+        selectedModelId: null,
+        attempts: 0,
+        isAnswered: false,
+        allModelsCompleted: false,
+        essaySubmitted: false,
+        isCleared: false
+      }
+    };
+
+    /**
+     * DOM要素参照
+     */
+    const els = {
+      headerSubtitle: document.getElementById('headerSubtitle'),
+      tabCh1: document.getElementById('tabCh1'),
+      tabCh2: document.getElementById('tabCh2'),
+      clearedCount: document.getElementById('clearedCount'),
+      totalCountText: document.getElementById('totalCountText'),
+      unitText: document.getElementById('unitText'),
+      remainingCount: document.getElementById('remainingCount'),
+      attemptCount: document.getElementById('attemptCount'),
+      progressBar: document.getElementById('progressBar'),
+
+      // 第1章
+      quizViewCh1: document.getElementById('quizViewCh1'),
+      substanceName: document.getElementById('substanceName'),
+      retryBadgeCh1: document.getElementById('retryBadgeCh1'),
+      formulaOptions: document.getElementById('formulaOptions'),
+      statusFormula: document.getElementById('statusFormula'),
+      statusValence: document.getElementById('statusValence'),
+      statusStrength: document.getElementById('statusStrength'),
+      submitAreaCh1: document.getElementById('submitAreaCh1'),
+      submitBtnCh1: document.getElementById('submitBtnCh1'),
+      feedbackAreaCh1: document.getElementById('feedbackAreaCh1'),
+      feedbackIconCh1: document.getElementById('feedbackIconCh1'),
+      feedbackTitleCh1: document.getElementById('feedbackTitleCh1'),
+      feedbackSubtitleCh1: document.getElementById('feedbackSubtitleCh1'),
+      resUserFormula: document.getElementById('resUserFormula'),
+      resCorrectFormula: document.getElementById('resCorrectFormula'),
+      resUserValence: document.getElementById('resUserValence'),
+      resCorrectValence: document.getElementById('resCorrectValence'),
+      resUserStrength: document.getElementById('resUserStrength'),
+      resCorrectStrength: document.getElementById('resCorrectStrength'),
+      ionizationTextCh1: document.getElementById('ionizationTextCh1'),
+      explanationTextCh1: document.getElementById('explanationTextCh1'),
+      nextBtnCh1: document.getElementById('nextBtnCh1'),
+      nextBtnTextCh1: document.getElementById('nextBtnTextCh1'),
+
+      // 第2章
+      quizViewCh2: document.getElementById('quizViewCh2'),
+      ch2PromptTitle: document.getElementById('ch2PromptTitle'),
+      retryBadgeCh2: document.getElementById('retryBadgeCh2'),
+      ch2SectionHeading: document.getElementById('ch2SectionHeading'),
+      statusDiagram: document.getElementById('statusDiagram'),
+      autoCategoryBanner: document.getElementById('autoCategoryBanner'),
+      autoCategoryDot: document.getElementById('autoCategoryDot'),
+      autoCategoryText: document.getElementById('autoCategoryText'),
+      diagramOptionsGrid: document.getElementById('diagramOptionsGrid'),
+      submitAreaCh2: document.getElementById('submitAreaCh2'),
+      submitBtnCh2: document.getElementById('submitBtnCh2'),
+      feedbackAreaCh2: document.getElementById('feedbackAreaCh2'),
+      feedbackIconCh2: document.getElementById('feedbackIconCh2'),
+      feedbackTitleCh2: document.getElementById('feedbackTitleCh2'),
+      feedbackSubtitleCh2: document.getElementById('feedbackSubtitleCh2'),
+      resUserTypeCh2: document.getElementById('resUserTypeCh2'),
+      resCorrectTypeCh2: document.getElementById('resCorrectTypeCh2'),
+      ch2AnswerTag: document.getElementById('ch2AnswerTag'),
+      ch2AnswerSvgWrap: document.getElementById('ch2AnswerSvgWrap'),
+      explanationTextCh2: document.getElementById('explanationTextCh2'),
+      nextBtnCh2: document.getElementById('nextBtnCh2'),
+      nextBtnTextCh2: document.getElementById('nextBtnTextCh2'),
+
+      // 第2章 記述問題＆自動判定・模範解答
+      essayViewCh2: document.getElementById('essayViewCh2'),
+      essayValenceInput: document.getElementById('essayValenceInput'),
+      essayStrengthInput: document.getElementById('essayStrengthInput'),
+      statusEssayValence: document.getElementById('statusEssayValence'),
+      statusEssayStrength: document.getElementById('statusEssayStrength'),
+      charCountValence: document.getElementById('charCountValence'),
+      charCountStrength: document.getElementById('charCountStrength'),
+      submitAreaEssay: document.getElementById('submitAreaEssay'),
+      submitBtnEssay: document.getElementById('submitBtnEssay'),
+      essayResultBox: document.getElementById('essayResultBox'),
+      evalBannerTitle: document.getElementById('evalBannerTitle'),
+      evalBannerSub: document.getElementById('evalBannerSub'),
+      verdictValencePill: document.getElementById('verdictValencePill'),
+      userValenceDisplay: document.getElementById('userValenceDisplay'),
+      commentValence: document.getElementById('commentValence'),
+      chipsValence: document.getElementById('chipsValence'),
+      verdictStrengthPill: document.getElementById('verdictStrengthPill'),
+      userStrengthDisplay: document.getElementById('userStrengthDisplay'),
+      commentStrength: document.getElementById('commentStrength'),
+      chipsStrength: document.getElementById('chipsStrength'),
+      goToCh2ClearBtn: document.getElementById('goToCh2ClearBtn'),
+
+      // クリア画面
+      clearView: document.getElementById('clearView'),
+      clearTitle: document.getElementById('clearTitle'),
+      clearDesc: document.getElementById('clearDesc'),
+      statLabelCount: document.getElementById('statLabelCount'),
+      finalCleared: document.getElementById('finalCleared'),
+      finalAttempts: document.getElementById('finalAttempts'),
+      finalAccuracy: document.getElementById('finalAccuracy'),
+      weakListSection: document.getElementById('weakListSection'),
+      weakHeading: document.getElementById('weakHeading'),
+      weakListContainer: document.getElementById('weakListContainer'),
+      perfectBanner: document.getElementById('perfectBanner'),
+      restartBtn: document.getElementById('restartBtn'),
+      switchOtherChapterBtn: document.getElementById('switchOtherChapterBtn'),
+
+      // サウンド
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      soundLabel: document.getElementById('soundLabel')
+    };
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * 章の切り替え
+     */
+    function switchChapter(chapterNum) {
+      appState.activeChapter = chapterNum;
+
+      els.tabCh1.classList.toggle('active', chapterNum === 1);
+      els.tabCh2.classList.toggle('active', chapterNum === 2);
+
+      els.quizViewCh1.classList.add('hidden');
+      els.quizViewCh2.classList.add('hidden');
+      els.essayViewCh2.classList.add('hidden');
+      els.clearView.classList.add('hidden');
+
+      if (chapterNum === 1) {
+        els.headerSubtitle.textContent = "第1章：化学式・価数・強弱を覚えよう（全18物質）";
+        els.totalCountText.textContent = SUBSTANCES.length;
+        els.unitText.textContent = "物質";
+        updateProgressUI();
+
+        if (appState.ch1.isCleared) {
+          els.clearView.classList.remove('hidden');
+        } else {
+          els.quizViewCh1.classList.remove('hidden');
+        }
+      } else {
+        els.headerSubtitle.textContent = "第2章：価数と強弱の意味を考えよう（全12種＋記述）";
+        els.totalCountText.textContent = IONIZATION_MODELS.length;
+        els.unitText.textContent = "種類";
+        updateProgressUI();
+
+        if (appState.ch2.isCleared) {
+          els.clearView.classList.remove('hidden');
+        } else if (appState.ch2.allModelsCompleted) {
+          showEssayViewCh2();
+        } else {
+          els.quizViewCh2.classList.remove('hidden');
+        }
+      }
+    }
+
+    /**
+     * 進捗バー更新
+     */
+    function updateProgressUI() {
+      const ch = appState.activeChapter === 1 ? appState.ch1 : appState.ch2;
+      const total = appState.activeChapter === 1 ? SUBSTANCES.length : IONIZATION_MODELS.length;
+      const cleared = ch.clearedIds.size;
+      const remaining = ch.remainingIds.length;
+      const percent = Math.round((cleared / total) * 100);
+
+      els.clearedCount.textContent = cleared;
+      els.remainingCount.textContent = remaining;
+      els.attemptCount.textContent = ch.attempts;
+      els.progressBar.style.width = `${percent}%`;
+    }
+
+    /**
+     * ============================================================
+     * 第1章 ロジック（化学式・価数・強弱を覚えよう）
+     * ============================================================
+     */
+    function initChapter1() {
+      const s = appState.ch1;
+      s.remainingIds = SUBSTANCES.map(item => item.id);
+      s.clearedIds.clear();
+      s.missedIds.clear();
+      s.attempts = 0;
+      s.currentItem = null;
+      s.isCleared = false;
+
+      if (appState.activeChapter === 1) {
+        switchChapter(1);
+      }
+      loadNextQuestionCh1();
+    }
+
+    function loadNextQuestionCh1() {
+      const s = appState.ch1;
+      if (s.remainingIds.length === 0) {
+        s.isCleared = true;
+        if (appState.activeChapter === 1) showClearScreen(1);
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * s.remainingIds.length);
+      const nextId = s.remainingIds[randomIndex];
+      s.currentItem = SUBSTANCES.find(item => item.id === nextId);
+
+      s.selectedFormula = null;
+      s.selectedValence = null;
+      s.selectedStrength = null;
+      s.isAnswered = false;
+
+      els.substanceName.textContent = s.currentItem.name;
+      els.retryBadgeCh1.classList.toggle('hidden', !s.missedIds.has(nextId));
+
+      els.statusFormula.textContent = "未選択";
+      els.statusFormula.className = "status-tag";
+      els.statusValence.textContent = "未選択";
+      els.statusValence.className = "status-tag";
+      els.statusStrength.textContent = "未選択";
+      els.statusStrength.className = "status-tag";
+
+      const choices = shuffleArray([s.currentItem.formula, ...s.currentItem.distractors]);
+      els.formulaOptions.innerHTML = '';
+      choices.forEach(formulaStr => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.formula = formulaStr;
+        btn.className = 'option-btn formula-btn chem-formula';
+        btn.innerHTML = formatChemHTML(formulaStr);
+        btn.addEventListener('click', () => selectFormulaCh1(formulaStr));
+        els.formulaOptions.appendChild(btn);
+      });
+
+      document.querySelectorAll('.valence-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('selected');
+      });
+      document.querySelectorAll('.strength-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('selected');
+      });
+
+      els.feedbackAreaCh1.classList.add('hidden');
+      els.submitAreaCh1.classList.remove('hidden');
+      updateSubmitButtonCh1();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectFormulaCh1(val) {
+      const s = appState.ch1;
+      if (s.isAnswered) return;
+      s.selectedFormula = val;
+      document.querySelectorAll('.formula-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.formula === val);
+      });
+      els.statusFormula.textContent = "選択済み ✓";
+      els.statusFormula.className = "status-tag done";
+      updateSubmitButtonCh1();
+    }
+
+    function selectValenceCh1(val) {
+      const s = appState.ch1;
+      if (s.isAnswered) return;
+      s.selectedValence = val;
+      document.querySelectorAll('.valence-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.valence === val);
+      });
+      els.statusValence.textContent = "選択済み ✓";
+      els.statusValence.className = "status-tag done";
+      updateSubmitButtonCh1();
+    }
+
+    function selectStrengthCh1(val) {
+      const s = appState.ch1;
+      if (s.isAnswered) return;
+      s.selectedStrength = val;
+      document.querySelectorAll('.strength-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.strength === val);
+      });
+      els.statusStrength.textContent = "選択済み ✓";
+      els.statusStrength.className = "status-tag done";
+      updateSubmitButtonCh1();
+    }
+
+    function updateSubmitButtonCh1() {
+      const s = appState.ch1;
+      const ready = s.selectedFormula && s.selectedValence && s.selectedStrength;
+      els.submitBtnCh1.disabled = !ready;
+      els.submitBtnCh1.textContent = ready ? "解答する" : "3つすべて選択してください";
+    }
+
+    function checkAnswerCh1() {
+      const s = appState.ch1;
+      if (s.isAnswered || !s.selectedFormula || !s.selectedValence || !s.selectedStrength) return;
+
+      s.isAnswered = true;
+      s.attempts += 1;
+
+      const sub = s.currentItem;
+      const isFormulaOk = s.selectedFormula === sub.formula;
+      const isValenceOk = s.selectedValence === sub.valence;
+      const isStrengthOk = s.selectedStrength === sub.strength;
+      const isAllCorrect = isFormulaOk && isValenceOk && isStrengthOk;
+
+      document.querySelectorAll('#quizViewCh1 .option-btn').forEach(btn => {
+        btn.disabled = true;
+      });
+
+      if (isAllCorrect) {
+        sound.playCorrect();
+        s.clearedIds.add(sub.id);
+        s.remainingIds = s.remainingIds.filter(id => id !== sub.id);
+      } else {
+        sound.playWrong();
+        s.missedIds.add(sub.id);
+      }
+
+      updateProgressUI();
+
+      els.submitAreaCh1.classList.add('hidden');
+      els.feedbackAreaCh1.classList.remove('hidden');
+
+      if (isAllCorrect) {
+        els.feedbackAreaCh1.className = "feedback-card animate-fade-in";
+        els.feedbackIconCh1.textContent = "○";
+        els.feedbackTitleCh1.textContent = "完全正解！すばらしい！";
+        els.feedbackSubtitleCh1.textContent = `「${sub.name}」を習得しました（残り ${s.remainingIds.length} 問）`;
+      } else {
+        els.feedbackAreaCh1.className = "feedback-card wrong animate-fade-in";
+        els.feedbackIconCh1.textContent = "×";
+        els.feedbackTitleCh1.textContent = "おしい！間違いがあります";
+        els.feedbackSubtitleCh1.textContent = "この物質は未習得リストに残り、後でもう一度出題されます。";
+      }
+
+      setComparisonCell(els.resUserFormula, formatChemHTML(s.selectedFormula), isFormulaOk, true);
+      els.resCorrectFormula.innerHTML = formatChemHTML(sub.formula);
+
+      setComparisonCell(els.resUserValence, s.selectedValence, isValenceOk, false);
+      els.resCorrectValence.textContent = sub.valence;
+
+      setComparisonCell(els.resUserStrength, s.selectedStrength, isStrengthOk, false);
+      els.resCorrectStrength.textContent = sub.strength;
+
+      els.ionizationTextCh1.innerHTML = formatChemHTML(sub.ionization);
+      els.explanationTextCh1.textContent = sub.explanation;
+
+      els.nextBtnTextCh1.textContent = s.remainingIds.length === 0 ? "結果画面を見る" : "次の問題へ";
+      els.feedbackAreaCh1.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function setComparisonCell(el, content, isOk, isHtml) {
+      el.className = `${isHtml ? 'chem-formula ' : ''}comp-cell ${isOk ? 'ok' : 'ng'}`;
+      if (isHtml) {
+        el.innerHTML = `${content} ${isOk ? '✓' : '✗'}`;
+      } else {
+        el.textContent = `${content} ${isOk ? '✓' : '✗'}`;
+      }
+    }
+
+    /**
+     * ============================================================
+     * 第2章 ロジック（価数と強弱の意味を考えよう・全12種＋記述2問）
+     * ============================================================
+     */
+    function initChapter2() {
+      const s = appState.ch2;
+      s.remainingIds = IONIZATION_MODELS.map(item => item.id);
+      s.clearedIds.clear();
+      s.missedIds.clear();
+      s.attempts = 0;
+      s.currentItem = null;
+      s.selectedModelId = null;
+      s.allModelsCompleted = false;
+      s.essaySubmitted = false;
+      s.isCleared = false;
+
+      resetEssayUI();
+
+      if (appState.activeChapter === 2) {
+        switchChapter(2);
+      }
+      loadNextQuestionCh2();
+    }
+
+    function loadNextQuestionCh2() {
+      const s = appState.ch2;
+      if (s.remainingIds.length === 0) {
+        s.allModelsCompleted = true;
+        if (appState.activeChapter === 2) {
+          showEssayViewCh2();
+        }
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * s.remainingIds.length);
+      const nextId = s.remainingIds[randomIndex];
+      s.currentItem = IONIZATION_MODELS.find(item => item.id === nextId);
+
+      s.selectedModelId = null;
+      s.isAnswered = false;
+
+      const isAcid = s.currentItem.category === "acid";
+
+      els.ch2PromptTitle.textContent = s.currentItem.label;
+      els.retryBadgeCh2.classList.toggle('hidden', !s.missedIds.has(nextId));
+
+      els.ch2SectionHeading.textContent = isAcid
+        ? "酸の電離モデル図を選ぶ（6択）"
+        : "塩基の電離モデル図を選ぶ（6択）";
+
+      els.autoCategoryBanner.className = `auto-category-banner ${isAcid ? 'acid' : 'base'}`;
+      els.autoCategoryDot.className = `mode-dot ${isAcid ? 'acid' : 'base'}`;
+      els.autoCategoryText.textContent = isAcid
+        ? "酸の問題のため「酸のモデル図（1価〜3価 × 強酸・弱酸の6択）」を自動表示しています"
+        : "塩基の問題のため「塩基のモデル図（1価〜3価 × 強塩基・弱塩基の6択）」を自動表示しています";
+
+      els.statusDiagram.textContent = "未選択";
+      els.statusDiagram.className = "status-tag";
+
+      els.feedbackAreaCh2.classList.add('hidden');
+      els.submitAreaCh2.classList.remove('hidden');
+      updateSubmitButtonCh2();
+
+      renderDiagramOptionsCh2();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDiagramOptionsCh2() {
+      const s = appState.ch2;
+      if (!s.currentItem) return;
+
+      const targetCategory = s.currentItem.category;
+      const filteredModels = IONIZATION_MODELS.filter(m => m.category === targetCategory);
+      els.diagramOptionsGrid.innerHTML = '';
+
+      filteredModels.forEach((model, idx) => {
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.dataset.modelId = model.id;
+        cardBtn.className = 'diagram-option-card';
+        if (s.selectedModelId === model.id) {
+          cardBtn.classList.add('selected');
+        }
+        if (s.isAnswered) {
+          cardBtn.disabled = true;
+          if (model.id === s.currentItem.id) {
+            cardBtn.classList.add('correct-highlight');
+          } else if (model.id === s.selectedModelId) {
+            cardBtn.classList.add('wrong-highlight');
+          }
+        }
+
+        const catLabel = model.category === 'acid' ? '酸' : '塩基';
+        const isSelected = s.selectedModelId === model.id;
+
+        cardBtn.innerHTML = `
+          <div class="diagram-card-top">
+            <span class="diagram-num-badge">${catLabel}の図 ${idx + 1}</span>
+            <span class="diagram-check-mark">${isSelected ? '選択中 ✓' : ''}</span>
+          </div>
+          <div class="diagram-svg-wrap">
+            ${buildModelSVG(model)}
+          </div>
+        `;
+
+        cardBtn.addEventListener('click', () => selectDiagramCh2(model.id));
+        els.diagramOptionsGrid.appendChild(cardBtn);
+      });
+    }
+
+    function selectDiagramCh2(modelId) {
+      const s = appState.ch2;
+      if (s.isAnswered) return;
+      s.selectedModelId = modelId;
+
+      const chosen = IONIZATION_MODELS.find(m => m.id === modelId);
+      const catText = chosen.category === 'acid' ? '酸' : '塩基';
+      const idxInCat = IONIZATION_MODELS.filter(m => m.category === chosen.category).findIndex(m => m.id === modelId) + 1;
+
+      els.statusDiagram.textContent = `${catText}の図 ${idxInCat} を選択中 ✓`;
+      els.statusDiagram.className = "status-tag done";
+
+      renderDiagramOptionsCh2();
+      updateSubmitButtonCh2();
+    }
+
+    function updateSubmitButtonCh2() {
+      const s = appState.ch2;
+      const ready = Boolean(s.selectedModelId);
+      els.submitBtnCh2.disabled = !ready;
+      els.submitBtnCh2.textContent = ready ? "この図で解答する" : "イラストを1つ選択してください";
+    }
+
+    function checkAnswerCh2() {
+      const s = appState.ch2;
+      if (s.isAnswered || !s.selectedModelId) return;
+
+      s.isAnswered = true;
+      s.attempts += 1;
+
+      const target = s.currentItem;
+      const chosen = IONIZATION_MODELS.find(m => m.id === s.selectedModelId);
+      const isCorrect = chosen.id === target.id;
+
+      if (isCorrect) {
+        sound.playCorrect();
+        s.clearedIds.add(target.id);
+        s.remainingIds = s.remainingIds.filter(id => id !== target.id);
+      } else {
+        sound.playWrong();
+        s.missedIds.add(target.id);
+      }
+
+      updateProgressUI();
+      renderDiagramOptionsCh2();
+
+      els.submitAreaCh2.classList.add('hidden');
+      els.feedbackAreaCh2.classList.remove('hidden');
+
+      if (isCorrect) {
+        els.feedbackAreaCh2.className = "feedback-card animate-fade-in";
+        els.feedbackIconCh2.textContent = "○";
+        els.feedbackTitleCh2.textContent = "正解！価数と強弱の意味を正しく捉えられました！";
+        els.feedbackSubtitleCh2.textContent = `「${target.label}」を習得しました（残り ${s.remainingIds.length} 問）`;
+      } else {
+        els.feedbackAreaCh2.className = "feedback-card wrong animate-fade-in";
+        els.feedbackIconCh2.textContent = "×";
+        els.feedbackTitleCh2.textContent = "不正解… 電離前後の粒子数と電離度を確認しよう";
+        els.feedbackSubtitleCh2.textContent = "この分類は未習得リストに残り、後でもう一度出題されます。";
+      }
+
+      setComparisonCell(els.resUserTypeCh2, chosen.label, isCorrect, false);
+      els.resCorrectTypeCh2.textContent = target.label;
+
+      els.ch2AnswerTag.textContent = target.label;
+      els.ch2AnswerSvgWrap.innerHTML = buildModelSVG(target);
+      els.explanationTextCh2.textContent = target.explanation;
+
+      els.nextBtnTextCh2.textContent = s.remainingIds.length === 0 ? "記述問題へ進む" : "次の問題へ";
+      els.feedbackAreaCh2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * 第2章 全12問正解後の記述問題＆自動判定・模範解答
+     */
+    function showEssayViewCh2() {
+      els.quizViewCh1.classList.add('hidden');
+      els.quizViewCh2.classList.add('hidden');
+      els.clearView.classList.add('hidden');
+      els.essayViewCh2.classList.remove('hidden');
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEssayUI() {
+      els.essayValenceInput.disabled = false;
+      els.essayStrengthInput.disabled = false;
+      els.essayValenceInput.value = "";
+      els.essayStrengthInput.value = "";
+      els.charCountValence.textContent = "0 文字";
+      els.charCountStrength.textContent = "0 文字";
+      els.statusEssayValence.textContent = "未記述";
+      els.statusEssayValence.className = "status-tag";
+      els.statusEssayStrength.textContent = "未記述";
+      els.statusEssayStrength.className = "status-tag";
+      els.submitAreaEssay.classList.remove('hidden');
+      els.essayResultBox.classList.add('hidden');
+      updateSubmitButtonEssay();
+    }
+
+    function handleEssayInputChange() {
+      const s = appState.ch2;
+      if (s.essaySubmitted) return;
+
+      const vLen = els.essayValenceInput.value.trim().length;
+      const sLen = els.essayStrengthInput.value.trim().length;
+
+      els.charCountValence.textContent = `${els.essayValenceInput.value.length} 文字`;
+      els.charCountStrength.textContent = `${els.essayStrengthInput.value.length} 文字`;
+
+      if (vLen > 0) {
+        els.statusEssayValence.textContent = "記述済み ✓";
+        els.statusEssayValence.className = "status-tag done";
+      } else {
+        els.statusEssayValence.textContent = "未記述";
+        els.statusEssayValence.className = "status-tag";
+      }
+
+      if (sLen > 0) {
+        els.statusEssayStrength.textContent = "記述済み ✓";
+        els.statusEssayStrength.className = "status-tag done";
+      } else {
+        els.statusEssayStrength.textContent = "未記述";
+        els.statusEssayStrength.className = "status-tag";
+      }
+
+      updateSubmitButtonEssay();
+    }
+
+    function updateSubmitButtonEssay() {
+      const s = appState.ch2;
+      if (s.essaySubmitted) return;
+      const vText = els.essayValenceInput.value.trim();
+      const sText = els.essayStrengthInput.value.trim();
+      const ready = vText.length > 0 && sText.length > 0;
+
+      els.submitBtnEssay.disabled = !ready;
+      if (ready) {
+        els.submitBtnEssay.textContent = "自動判定して模範解答を見る";
+      } else if (vText.length === 0 && sText.length === 0) {
+        els.submitBtnEssay.textContent = "問1・問2の2つを記述してください";
+      } else if (vText.length === 0) {
+        els.submitBtnEssay.textContent = "問1（価数）を記述してください";
+      } else {
+        els.submitBtnEssay.textContent = "問2（酸・塩基の強弱）を記述してください";
+      }
+    }
+
+    function renderChips(containerEl, chips) {
+      containerEl.innerHTML = '';
+      chips.forEach(c => {
+        const span = document.createElement('span');
+        span.className = `kw-chip ${c.hit ? 'hit' : 'miss'}`;
+        span.textContent = `${c.hit ? '✓' : '・'} ${c.label}`;
+        containerEl.appendChild(span);
+      });
+    }
+
+    function submitEssayCh2() {
+      const s = appState.ch2;
+      const vText = els.essayValenceInput.value.trim();
+      const sText = els.essayStrengthInput.value.trim();
+      if (s.essaySubmitted || !vText || !sText) return;
+
+      s.essaySubmitted = true;
+      els.essayValenceInput.disabled = true;
+      els.essayStrengthInput.disabled = true;
+
+      const vEval = evaluateValenceEssay(vText);
+      const sEval = evaluateStrengthEssay(sText);
+
+      const bothGood = vEval.status === "pass" && sEval.status === "pass";
+      if (bothGood) {
+        sound.playCorrect();
+        els.evalBannerTitle.textContent = "自動判定完了：2問とも要点をおさえています！";
+        els.evalBannerSub.textContent = "あなたの記述と模範解答を見比べて、さらに分かりやすい表現を確認しましょう。";
+      } else {
+        sound.playClear();
+        els.evalBannerTitle.textContent = "自動判定完了：模範解答でポイントを確認しよう";
+        els.evalBannerSub.textContent = "各問の判定コメントと模範解答を見比べて、「価数」と「強弱」の違いを整理しましょう。";
+      }
+
+      els.verdictValencePill.className = `verdict-pill ${vEval.status}`;
+      els.verdictValencePill.textContent = vEval.badgeText;
+      els.userValenceDisplay.textContent = vText;
+      els.commentValence.textContent = vEval.comment;
+      renderChips(els.chipsValence, vEval.chips);
+
+      els.verdictStrengthPill.className = `verdict-pill ${sEval.status}`;
+      els.verdictStrengthPill.textContent = sEval.badgeText;
+      els.userStrengthDisplay.textContent = sText;
+      els.commentStrength.textContent = sEval.comment;
+      renderChips(els.chipsStrength, sEval.chips);
+
+      els.submitAreaEssay.classList.add('hidden');
+      els.essayResultBox.classList.remove('hidden');
+      els.essayResultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * ============================================================
+     * 全問クリア画面（第1章・第2章共通）
+     * ============================================================
+     */
+    function showClearScreen(chapterNum) {
+      sound.playClear();
+      els.quizViewCh1.classList.add('hidden');
+      els.quizViewCh2.classList.add('hidden');
+      els.essayViewCh2.classList.add('hidden');
+      els.clearView.classList.remove('hidden');
+
+      if (chapterNum === 1) {
+        const s = appState.ch1;
+        const total = SUBSTANCES.length;
+        const accuracy = Math.round((total / s.attempts) * 100);
+
+        els.clearTitle.textContent = "第1章「化学式・価数・強弱を覚えよう」制覇！";
+        els.clearDesc.textContent = "高校化学基礎の重要な酸と塩基の化学式・価数・強弱をすべてマスターしました。";
+        els.statLabelCount.textContent = "習得物質数";
+        els.finalCleared.innerHTML = `${total}<span class="stat-unit"> / ${total}</span>`;
+        els.finalAttempts.innerHTML = `${s.attempts}<span class="stat-unit"> 回</span>`;
+        els.finalAccuracy.innerHTML = `${accuracy}<span class="stat-unit"> %</span>`;
+        els.switchOtherChapterBtn.textContent = "第2章（価数と強弱の意味を考えよう）へ進む →";
+
+        if (s.missedIds.size === 0) {
+          els.weakListSection.classList.add('hidden');
+          els.perfectBanner.classList.remove('hidden');
+        } else {
+          els.perfectBanner.classList.add('hidden');
+          els.weakListSection.classList.remove('hidden');
+          els.weakHeading.textContent = "📌 第1章で1回以上間違えた物質（重点復習リスト）";
+          els.weakListContainer.innerHTML = '';
+
+          s.missedIds.forEach(id => {
+            const sub = SUBSTANCES.find(item => item.id === id);
+            if (!sub) return;
+            const itemEl = document.createElement('div');
+            itemEl.className = "weak-item";
+            itemEl.innerHTML = `
+              <div class="weak-item-top">
+                <span class="weak-name">${sub.name}</span>
+                <div class="weak-tags">
+                  <span class="chem-formula tag-formula">${formatChemHTML(sub.formula)}</span>
+                  <span class="tag-valence">${sub.valence}</span>
+                  <span class="tag-strength">${sub.strength}</span>
+                </div>
+              </div>
+              <p class="weak-exp">${sub.explanation}</p>
+            `;
+            els.weakListContainer.appendChild(itemEl);
+          });
+        }
+      } else {
+        const s = appState.ch2;
+        const total = IONIZATION_MODELS.length;
+        const accuracy = Math.round((total / s.attempts) * 100);
+
+        els.clearTitle.textContent = "第2章「価数と強弱の意味を考えよう」制覇！";
+        els.clearDesc.textContent = "1〜3価の強酸・弱酸・強塩基・弱塩基のモデル図と記述問題（2問）を完了しました。";
+        els.statLabelCount.textContent = "習得分類数";
+        els.finalCleared.innerHTML = `${total}<span class="stat-unit"> / ${total}</span>`;
+        els.finalAttempts.innerHTML = `${s.attempts}<span class="stat-unit"> 回</span>`;
+        els.finalAccuracy.innerHTML = `${accuracy}<span class="stat-unit"> %</span>`;
+        els.switchOtherChapterBtn.textContent = "← 第1章（化学式・価数・強弱を覚えよう）へ戻る";
+
+        if (s.missedIds.size === 0) {
+          els.weakListSection.classList.add('hidden');
+          els.perfectBanner.classList.remove('hidden');
+        } else {
+          els.perfectBanner.classList.add('hidden');
+          els.weakListSection.classList.remove('hidden');
+          els.weakHeading.textContent = "📌 第2章で1回以上間違えた分類（重点復習リスト）";
+          els.weakListContainer.innerHTML = '';
+
+          s.missedIds.forEach(id => {
+            const model = IONIZATION_MODELS.find(item => item.id === id);
+            if (!model) return;
+            const itemEl = document.createElement('div');
+            itemEl.className = "weak-item";
+            itemEl.innerHTML = `
+              <div class="weak-item-top">
+                <span class="weak-name">${model.label}</span>
+                <div class="weak-tags">
+                  <span class="tag-valence">${model.valence}価</span>
+                  <span class="tag-strength">${model.isStrong ? '電離度 ≒ 1' : '電離度 ≪ 1'}</span>
+                </div>
+              </div>
+              <div class="diagram-svg-wrap" style="margin-bottom:0.45rem;">
+                ${buildModelSVG(model)}
+              </div>
+              <p class="weak-exp">${model.explanation}</p>
+            `;
+            els.weakListContainer.appendChild(itemEl);
+          });
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * イベントリスナー登録
+     */
+    els.tabCh1.addEventListener('click', () => switchChapter(1));
+    els.tabCh2.addEventListener('click', () => switchChapter(2));
+
+    document.querySelectorAll('.valence-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectValenceCh1(btn.dataset.valence));
+    });
+    document.querySelectorAll('.strength-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectStrengthCh1(btn.dataset.strength));
+    });
+    els.submitBtnCh1.addEventListener('click', checkAnswerCh1);
+    els.nextBtnCh1.addEventListener('click', loadNextQuestionCh1);
+
+    els.submitBtnCh2.addEventListener('click', checkAnswerCh2);
+    els.nextBtnCh2.addEventListener('click', loadNextQuestionCh2);
+
+    els.essayValenceInput.addEventListener('input', handleEssayInputChange);
+    els.essayStrengthInput.addEventListener('input', handleEssayInputChange);
+    els.submitBtnEssay.addEventListener('click', submitEssayCh2);
+    els.goToCh2ClearBtn.addEventListener('click', () => {
+      appState.ch2.isCleared = true;
+      showClearScreen(2);
+    });
+
+    els.restartBtn.addEventListener('click', () => {
+      if (appState.activeChapter === 1) {
+        initChapter1();
+      } else {
+        initChapter2();
+      }
+    });
+
+    els.switchOtherChapterBtn.addEventListener('click', () => {
+      switchChapter(appState.activeChapter === 1 ? 2 : 1);
+    });
+
+    els.soundToggleBtn.addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      if (sound.muted) {
+        els.soundIcon.textContent = '🔇';
+        els.soundLabel.textContent = '効果音 OFF';
+      } else {
+        els.soundIcon.textContent = '🔊';
+        els.soundLabel.textContent = '効果音 ON';
+        sound.playCorrect();
+      }
+    });
+
+    // アプリ起動（第1章・第2章を初期化）
+    window.addEventListener('DOMContentLoaded', () => {
+      initChapter1();
+      initChapter2();
+      switchChapter(1);
+    });
+  </script>
+</body>
+</html>
